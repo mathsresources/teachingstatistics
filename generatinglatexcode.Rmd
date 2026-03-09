@@ -1,0 +1,224 @@
+---
+title: "Teaching statistics using R"
+output: html_document
+---
+
+A menu of useful pieces of R code for teaching statistics.
+
+# Generating random univariate data
+
+Generating univariate data (which in R is termed a vector)
+
+### Manually create a vector and name it x_vector
+
+```{r}
+x_vector <- c(1,3,4,4,7,8,10,12)
+```
+
+### Create discrete uniform data, size 20 from 1 to 10
+
+```{r}
+x_uniform_d <- sample(x=c(1:10),
+                      size=20,
+                      replace=TRUE
+                      )
+```
+
+### Create poisson data, size 20, lambda = 5
+
+```{r}
+x_pois <- rpois(n=20,
+                lambda=5
+                )
+```
+
+### Create binomial data, size 20,
+
+```{r}
+x_uniform_c <- runif(n=20,
+                     min=0,
+                     max=10
+                     )
+```
+
+### Create continuous uniform data, size 20 from 0 to 10
+
+```{r}
+x_uniform_c <- runif(n=20,
+                     min=0,
+                     max=10
+                     )
+```
+
+### Create normally distributed data, size 20 with mean 50 and sd 5
+
+```{r}
+x_norm <- rnorm(n=20,
+                mean=50,
+                sd=5
+                )
+```
+
+# Generate graphs and plots
+
+Some common graphs used to display univariate data
+
+### Create a dotplot for one sample of discrete data
+
+```{r}
+hazelnuts <- rpois(n=20,
+                   lambda=5
+                   )
+stripchart(x=hazelnuts,
+           method="stack",
+           offset=1,
+           pch=20,
+           main="Dotplot of Squirrel Diets",
+           xlab="Hazelnuts eaten",
+           xlim=c(0,12)
+           )
+```
+
+### Create a stripchart for one sample of continuous data
+
+```{r}
+squirrel_mass <- rnorm(n=20,
+                       mean=240,
+                       sd=10
+                       )
+stripchart(x=squirrel_mass,
+           method="jitter",
+           pch=20,
+           main="Stripchart of Squirrel Mass",
+           xlab="Squirrel Mass (g)",
+           xlim=c(200,280)
+           )
+```
+
+### Boxplots for one sample of univariate data
+(plots vertically by default, hence specifying ylim not xlim)
+
+```{r}
+squirrel_mass <- rnorm(n=20,
+                       mean=240,
+                       sd=10
+                       )
+boxplot(x=squirrel_mass,
+        main="Boxplot of Squirrel Mass",
+        xlab="Squirrel Mass (g)",
+        horizontal=TRUE,
+        ylim=c(180,300)
+        )
+```
+
+### Histograms for one sample of univariate data
+(specifying limits and breaks helps compare repeated samples)
+
+```{r}
+squirrel_mass <- rnorm(n=20,
+                       mean=240,
+                       sd=10
+                       )
+hist(x=squirrel_mass,
+     main="Histogram of Squirrel Mass",
+     xlab="Squirrel Mass (g)",
+     ylab="frequency",
+     xlim=c(190,290),
+     ylim=c(0,10),
+     breaks=seq(from = 190, to = 290, by = 5)
+     )
+```
+
+### Stem-and-leaf diagram for one sample of univariate data 
+(not seen by R as a graph)
+
+```{r}
+hazelnuts_week <- rpois(n=20,
+                   lambda=40
+                   )
+stem(x=hazelnuts_week,
+     scale=2
+     )
+```
+
+# The Central Limit Theorem
+
+### Take many samples from a population and obtain a vector of sample means observed
+
+```{r}
+hazelnuts <- rpois(n=10000,
+                   lambda=4
+                   )
+sample_size<-8
+samples<-100
+sample_means<-c()
+for (i in 1:samples){
+  sample_means[i] = mean(sample(hazelnuts,sample_size,replace=TRUE))
+}
+par(mfrow=c(1,2))
+hist(x=hazelnuts,
+     main="The Population",
+     xlim=c(0,12)
+     )
+hist(x=sample_means,
+     main="The Sample Means"
+     )
+```
+
+
+
+# Hypothesis tests for one sample of univariate data
+Two sample tests, chi-squared tests and linear regression tests are shown elsewhere.
+
+### t-test for population mean
+
+Useful options shown in the help file for the t.test function.
+
+```{r}
+squirrel_mass <- rnorm(n=20,
+                       mean=240,
+                       sd=10
+                       )
+t.test(x=squirrel_mass,
+       mu=237,
+       alternative="greater"
+       )
+```
+
+### z-test for population mean
+Requires package BSDA, which can be installed using.
+
+```{r eval=FALSE, include=TRUE}
+install.packages("BSDA")
+```
+
+Installed packages still need to be loaded for any new session.
+
+```{r message=FALSE, warning=FALSE}
+library(BSDA)
+```
+
+```{r}
+squirrel_mass <- rnorm(n=20,
+                       mean=240,
+                       sd=10
+                       )
+z.test(x=squirrel_mass,
+       mu=237,
+       sigma.x=10,
+       alternative="two.sided"
+       )
+```
+
+### Wilcoxon signed rank test
+
+```{r}
+squirrel_mass <- rnorm(n=20,
+                       mean=240,
+                       sd=10
+                       )
+wilcox.test(x=squirrel_mass,
+       mu=237,
+       alternative="two.sided"
+       )
+```
