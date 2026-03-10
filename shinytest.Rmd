@@ -1,0 +1,17 @@
+---
+title: "shinytest"
+output: html_document
+---
+
+# install shiny package
+
+```{r}
+install.packages("shiny")
+```
+
+# load shiny package
+
+```{r}
+library(shiny)
+```
+
